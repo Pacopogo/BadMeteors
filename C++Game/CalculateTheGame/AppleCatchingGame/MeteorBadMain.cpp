@@ -2,7 +2,7 @@
 //Meteor bad is a parachute panic inspired game
 //You have to dodge the red cubes and get to 100 points
 
-#include <vld.h>
+//#include <vld.h>
 #include <iostream>
 #include <optional>
 #include <vector>
