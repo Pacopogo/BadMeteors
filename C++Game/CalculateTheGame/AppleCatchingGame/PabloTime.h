@@ -6,6 +6,9 @@ namespace PabloPhysics
 	{
 	public:
 		static float DetlaTime;
+		static float PhysicsRate;
+
+		static float DeltaRatio();
 
 	};
 

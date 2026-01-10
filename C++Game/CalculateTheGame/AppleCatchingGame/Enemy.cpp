@@ -34,6 +34,7 @@ void Enemy::DrawEnemy(sf::RenderWindow& render)
 void Enemy::StartInialize()
 {
 	rb.Mass = 1;
+	rb.Drag = 0;
 
 	Inizialize();
 }

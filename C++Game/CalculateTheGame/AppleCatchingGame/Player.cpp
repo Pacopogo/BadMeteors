@@ -32,6 +32,7 @@ Player::Player() :
 
 	rb.Position = Vector2{ 300, 500 };
 	rb.Mass = 0.3;
+	rb.Drag = 8.0; //In %
 }
 
 void Player::DrawPlayer(sf::RenderWindow& render)
@@ -88,10 +89,10 @@ void Player::CheckPlayerInput()
 
 
 	if (sf::Keyboard::isKeyPressed(A_BUTTON)) {
-		rb.AddForce(1, Left);
+		rb.AddForce(20, Left);
 	}
 	else if (sf::Keyboard::isKeyPressed(D_BUTTON)) {
-		rb.AddForce(1, Right);
+		rb.AddForce(20, Right);
 	}
 	else
 	{

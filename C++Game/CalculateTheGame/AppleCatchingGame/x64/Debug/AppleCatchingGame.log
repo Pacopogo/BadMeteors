@@ -1,5 +1,20 @@
 ﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(538,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (AppleCatchingGame.vcxproj).  This can lead to incorrect clean and rebuild behavior.
   Enemy.cpp
-C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(45,22): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(60,14): warning C4305: 'argument': truncation from 'double' to 'float'
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(46,22): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(61,14): warning C4305: 'argument': truncation from 'double' to 'float'
+  GameHandler.cpp
+  MeteorBadMain.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\optional(11): warning STL4038: The contents of <optional> are available only with C++17 or later.
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\MeteorBadMain.cpp(45,52): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+  PabloTime.cpp
+  Player.cpp
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Player.cpp(24,8): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Player.cpp(25,16): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Player.cpp(34,12): warning C4305: '=': truncation from 'double' to 'float'
+  Rigidbody.cpp
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Rigidbody.cpp(53,18): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+  score.cpp
+  UIHandler.cpp
+  Vector2.cpp
+  Generating Code...
   AppleCatchingGame.vcxproj -> C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\x64\Debug\MeteorBad.exe

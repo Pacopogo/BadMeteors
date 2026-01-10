@@ -41,7 +41,8 @@ int main()
 	std::vector<Enemy> enemy;
 	enemy.resize(5);
 	
-	window.setFramerateLimit(60);
+	PabloPhysics::PabloTime::PhysicsRate = 60;
+	window.setFramerateLimit(PabloPhysics::PabloTime::PhysicsRate);
 
 	for (size_t i = 0; i < 5; i++)
 	{
@@ -82,7 +83,7 @@ int main()
 
 		//Calculating the DeltaTime
 		PabloPhysics::PabloTime::DetlaTime = clock.restart().asSeconds();
-		std::cout << PabloPhysics::PabloTime::DetlaTime, "\n\n";
+		//std::cout << PabloPhysics::PabloTime::DetlaTime, "\n\n";
 
 		if (score.GetScore() >= 100)
 		{

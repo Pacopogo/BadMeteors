@@ -37,7 +37,7 @@ namespace PabloPhysics
 
 		void AddForce(float force, Directions dir);
 		void ResetVelocity();
-
+		void DragUpdate();
 	};
 
 }
