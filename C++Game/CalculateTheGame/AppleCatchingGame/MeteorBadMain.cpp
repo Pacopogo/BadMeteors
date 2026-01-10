@@ -40,7 +40,7 @@ int main()
 	for (size_t i = 0; i < 5; i++)
 	{
 		enemy[i] = Enemy{};
-		enemy[i].Inizialize();
+		enemy[i].StartInialize();
 	}
 
 
@@ -97,7 +97,7 @@ int main()
 		uiHandler.UpdateScoreText(score.GetScore());
 		uiHandler.DrawText(window);
 
-		for (size_t i = 0; i < 5; i++)
+		for (size_t i = 0; i < enemy.size(); i++)
 		{
 			enemy[i].Move();
 			enemy[i].DrawEnemy(window);
@@ -107,7 +107,9 @@ int main()
 
 			if (enemy[i].ColliderCheck(player))
 				player.TakeDamage();
+
 		}
+		printf("\n");
 
 		window.display();
 	}

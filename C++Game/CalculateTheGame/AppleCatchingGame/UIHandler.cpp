@@ -28,6 +28,8 @@ UIHandler::UIHandler()
 
 	healthText.setPosition(270, 20);
 	scoreText.setPosition(300, 70);
+
+	displayScore = 0;
 }
 
 void UIHandler::DrawText(sf::RenderWindow& render)

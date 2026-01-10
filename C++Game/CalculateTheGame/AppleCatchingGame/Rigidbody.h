@@ -1,11 +1,20 @@
 #pragma once
 
 #include "Vector2.h"
+	enum Directions {
+		Up,
+		Down,
+		Right,
+		Left
+	};
 
 namespace PabloPhysics
 {
+
 	class Rigidbody
 	{
+
+	public:
 		//Transform
 		Vector2 Position;
 		Vector2 Size;		//Size of the colider
@@ -13,12 +22,18 @@ namespace PabloPhysics
 		//Settings
 		float Mass;
 		float Drag;
+
+		bool HasGravity;
 		float Gravity;
 
 		//Dynamic values
 		Vector2 Velocity;
 
-		void OnCollision();
+
+		void UpdatePhysics();
+
+		void AddForce(float force, Directions dir);
+		void ResetVelocity();
 
 	};
 

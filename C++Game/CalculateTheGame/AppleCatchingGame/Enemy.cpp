@@ -1,8 +1,11 @@
 #include "Enemy.h"
+#include "Vector2.h"
 
 //enemy that moves side to side
 //spawns at top (maybe use an enemy spawner for that
 //Move with forces and frictions
+
+//Reset the velocity only when they hit the player
 
 #define ENEMY_COLOR sf::Color{ 190,100,100}
 
@@ -10,21 +13,16 @@
 #define ENEMY_Y_BOTTOM player.playerPosition.y + (player.playerSize.y * 0.75)
 
 Enemy::Enemy() :
-	position{ 0,0 },
+	rb{},
 	size{ 50,50 },
 	EnemyShape{ V_Convert(size) },
 
 	xOrigin{ 0 },
 	xDirection{ false },
 
-	moveRange{ 50 },
-
-	force{ 0.1 },
-	acceliration{ 0.1 },
-	velocity{ 0 },
-	startVelocity{ 0 }
+	moveRange{ 50 }
 {
-	EnemyShape.setPosition(V_Convert(position));
+	EnemyShape.setPosition(V_Convert(rb.Position));
 	EnemyShape.setFillColor(ENEMY_COLOR);
 }
 
@@ -33,49 +31,56 @@ void Enemy::DrawEnemy(sf::RenderWindow& render)
 	render.draw(EnemyShape);
 }
 
+void Enemy::StartInialize()
+{
+	rb.Mass = 1;
+
+	Inizialize();
+}
+
 void Enemy::Inizialize()
 {
-	position.x = rand();
+	rb.Mass = 1;
 
-	if (position.x < 50 || position.x > 550)
+	rb.Position.x = rand();
+
+	if (rb.Position.x < 50 || rb.Position.x > 550)
 	{
 		Inizialize();
 		return;
 	}
 
-	xOrigin = position.x;
-	position.y = 0 - size.y;
+	xOrigin = rb.Position.x;
+	rb.Position.y = 0 - size.y;
 
-	velocity = startVelocity;
-	startVelocity += acceliration * 2;
-
-	//printf("\npos: %f", startVelocity);
 }
 
 void Enemy::Move()
-{
-	velocity += acceliration;
-	position.y += velocity;
+{	
+	rb.AddForce(0.01, Down);
 
-	if (position.x > xOrigin + moveRange) 
+	if (rb.Position.x > xOrigin + moveRange)
 	{
 		xDirection = true;
 	}
-	if (position.x < xOrigin - moveRange) 
+	if (rb.Position.x < xOrigin - moveRange)
 	{
 		xDirection = false;
 	}
 
 	if (xDirection) 
 	{
-		position.x -= startVelocity;
+		rb.AddForce(0.5, Left);
 	}
 	else
 	{
-		position.x += startVelocity;
+		rb.AddForce(0.5, Right);
 	}
 
-	EnemyShape.setPosition(V_Convert(position));
+	EnemyShape.setPosition(V_Convert(rb.Position));
+	rb.UpdatePhysics();
+
+	printf(" {%f", rb.Velocity, "} ");
 }
 
 bool Enemy::ColliderCheck(Player player)
@@ -85,16 +90,17 @@ bool Enemy::ColliderCheck(Player player)
 	float boundLeft = player.playerPosition.x - player.playerSize.x;
 	float boundRight = player.playerPosition.x + player.playerSize.x;
 
-	if (position.x >= boundRight || position.x <= boundLeft)
+	if (rb.Position.x >= boundRight || rb.Position.x <= boundLeft)
 	{
 
 		isColided = false;
 	}
 	else
 	{
-		if (position.y >= ENEMY_Y_TOP && position.y <= ENEMY_Y_BOTTOM)
+		if (rb.Position.y >= ENEMY_Y_TOP && rb.Position.y <= ENEMY_Y_BOTTOM)
 		{
 			isColided = true;
+			rb.ResetVelocity();
 			Inizialize();
 		}
 	}
@@ -106,7 +112,7 @@ bool Enemy::BorderCheck()
 {
 	bool isBottom;
 
-	if (position.y > 700)
+	if (rb.Position.y > 700)
 	{
 		isBottom = true;
 		Inizialize();
@@ -118,3 +124,4 @@ bool Enemy::BorderCheck()
 
 	return isBottom;
 }
+

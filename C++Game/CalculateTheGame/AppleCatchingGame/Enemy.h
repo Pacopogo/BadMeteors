@@ -4,6 +4,7 @@
 #include "Vector2.h"
 #include "Player.h"
 #include "Score.h"
+#include "Rigidbody.h"
 
 using rectangle = sf::RectangleShape;
 
@@ -19,14 +20,15 @@ public:
 
 	void DrawEnemy(sf::RenderWindow& render);
 
+	void StartInialize();
 	void Inizialize();
 	void Move();
 
 	bool ColliderCheck(Player player);
 	bool BorderCheck();
 
-	PabloPhysics::Vector2 position;
 	PabloPhysics::Vector2 size;
+	PabloPhysics::Rigidbody rb;
 
 	float velocity;
 
@@ -38,9 +40,5 @@ private:
 
 	float xOrigin;
 	float moveRange;
-
-	float force;
-	float acceliration;
-	float startVelocity;
 };
 

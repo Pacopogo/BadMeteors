@@ -3,6 +3,8 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 #include "Vector2.h"
+#include "Rigidbody.h"
+
 using rectangle = sf::RectangleShape;
 
 namespace sf {
@@ -14,7 +16,6 @@ class Player
 public:
 
 	Player();
-
 
 	void DrawPlayer(sf::RenderWindow& render);
 	
@@ -32,7 +33,7 @@ public:
 	
 	PabloPhysics::Vector2 playerPosition;
 	PabloPhysics::Vector2 playerSize;
-
+	PabloPhysics::Rigidbody rb;
 
 private:
 

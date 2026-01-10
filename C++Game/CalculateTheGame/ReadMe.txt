@@ -5,5 +5,8 @@ https://www.sfml-dev.org/download/sfml/2.6.1/
 (Take the Lib & Bin)
 
 - Run project in 64x
+
 - Lib -> \CalculateTheGame\External\SFML\lib
-- Bin (release) -> \CalculateTheGame\x64\Release
+
+- Bin 	(release) -> \CalculateTheGame\x64\Release
+	(Debug)	  -> \CalculateTheGame\x64\Debug

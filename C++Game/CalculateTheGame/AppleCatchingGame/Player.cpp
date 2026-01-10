@@ -9,14 +9,14 @@
 
 using namespace PabloPhysics;
 
-
-#define A_BUTTON sf::Keyboard::Key::A
-#define D_BUTTON sf::Keyboard::Key::D
+#define A_BUTTON sf::Keyboard::Key::Left
+#define D_BUTTON sf::Keyboard::Key::Right
 
 #define PLAYER_COLOR sf::Color{ 100,190,100}
 
 Player::Player() :
-	playerPosition{ 300,400 },
+	rb{ },
+	playerPosition{ 300,500 },
 	playerSize{ 50,50 },
 	playerShape{ V_Convert(playerSize) },
 	speed{ 2 },
@@ -25,16 +25,19 @@ Player::Player() :
 	acceliration{ 0.4 },
 	velocity{ 0 },
 	direction{ 0 },
-	health{ 5 }
+	health{ 15 }
 {
 	playerShape.setPosition(V_Convert(playerPosition));
 	playerShape.setFillColor(PLAYER_COLOR);
+
+	rb.Position = Vector2{ 300, 500 };
 }
 
 void Player::DrawPlayer(sf::RenderWindow& render)
 {
 	render.draw(playerShape);
 }
+
 
 void Player::PlayerUpdate()
 {
