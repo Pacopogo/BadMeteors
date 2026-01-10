@@ -5,7 +5,6 @@
 
 //Control player with arrow keys.
 //Move with forces and frictions
-//add collision check
 
 using namespace PabloPhysics;
 
@@ -16,23 +15,19 @@ using namespace PabloPhysics;
 
 Player::Player() :
 	rb{ },
-	playerPosition{ 300,500 },
 	playerSize{ 50,50 },
 	playerShape{ V_Convert(playerSize) },
-	speed{ 2 },
-	isMoving{ false },
-	drag{ 0.2 },
-	acceliration{ 0.4 },
-	velocity{ 0 },
+	speed{ 50 },
 	direction{ 0 },
 	health{ 15 }
 {
-	playerShape.setPosition(V_Convert(playerPosition));
-	playerShape.setFillColor(PLAYER_COLOR);
-
 	rb.Position = Vector2{ 300, 500 };
 	rb.Mass = 0.3;
-	rb.Drag = 8.0; //In %
+	rb.Drag = 6.0;
+
+	playerShape.setPosition(V_Convert(rb.Position));
+	playerShape.setFillColor(PLAYER_COLOR);
+
 }
 
 void Player::DrawPlayer(sf::RenderWindow& render)
@@ -40,30 +35,14 @@ void Player::DrawPlayer(sf::RenderWindow& render)
 	render.draw(playerShape);
 }
 
-
 void Player::PlayerUpdate()
 {
-	playerPosition.x += direction * velocity;
 	playerShape.setPosition(V_Convert(rb.Position));
 
 	rb.UpdatePhysics();
 	BorderCheck();
-
-	PhysicsUpdate();
 }
 
-void Player::PhysicsUpdate()
-{
-
-	if (isMoving == false && velocity > 0)
-	{
-		velocity -= drag;
-
-		if (velocity <= 0)
-			velocity = 0;
-	}
-
-}
 
 void Player::BorderCheck()
 {
@@ -86,26 +65,12 @@ int Player::GetHealth()
 
 void Player::CheckPlayerInput()
 {
-
-
 	if (sf::Keyboard::isKeyPressed(A_BUTTON)) {
-		rb.AddForce(20, Left);
+		rb.AddForce(speed, Left);
 	}
 	else if (sf::Keyboard::isKeyPressed(D_BUTTON)) {
-		rb.AddForce(20, Right);
-	}
-	else
-	{
-		isMoving = false;
-		return;
+		rb.AddForce(speed, Right);
 	}
 
-
-	isMoving = true;
-}
-
-void Player::ReleasePlayerInput()
-{
-	isMoving = false;
 }
 

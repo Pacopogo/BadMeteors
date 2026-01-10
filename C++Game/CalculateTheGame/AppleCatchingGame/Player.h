@@ -20,18 +20,15 @@ public:
 	void DrawPlayer(sf::RenderWindow& render);
 	
 	void CheckPlayerInput();
-	void ReleasePlayerInput();
 
 	void PlayerUpdate();
 
-	void PhysicsUpdate();
 	void BorderCheck();
 
 	void TakeDamage();
 
 	int GetHealth();
 	
-	PabloPhysics::Vector2 playerPosition;
 	PabloPhysics::Vector2 playerSize;
 	PabloPhysics::Rigidbody rb;
 
@@ -42,12 +39,6 @@ private:
 	int health;
 
 	float speed;
-	bool isMoving;
-
-	float drag;
-	float acceliration;
-	float velocity;
-
 	int direction;
 
 };

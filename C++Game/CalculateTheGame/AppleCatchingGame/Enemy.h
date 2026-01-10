@@ -30,15 +30,15 @@ public:
 
 	PabloPhysics::Vector2 size;
 	PabloPhysics::Rigidbody rb;
-	//PabloPhysics::PabloTime time;
-
-	float velocity;
 
 private:
 
 	rectangle EnemyShape;
 
 	bool xDirection;
+
+	float horizontalSpeed;
+	float fallForce;
 
 	float xOrigin;
 	float moveRange;

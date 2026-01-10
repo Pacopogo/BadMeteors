@@ -14,7 +14,7 @@ void PabloPhysics::Rigidbody::UpdatePhysics()
 /// <param name="dir"></param>
 void PabloPhysics::Rigidbody::AddForce(float force, Directions dir)
 {
-	float delta = PabloPhysics::PabloTime::DetlaTime;
+	float delta = PabloPhysics::PabloTime::DeltaTime;
 	switch (dir)
 	{
 	case Up:
@@ -38,6 +38,9 @@ void PabloPhysics::Rigidbody::AddForce(float force, Directions dir)
 	}
 }
 
+/// <summary>
+/// Completely resets the Velocity to 0
+/// </summary>
 void PabloPhysics::Rigidbody::ResetVelocity()
 {
 	Velocity.y = 0;
@@ -55,7 +58,4 @@ void PabloPhysics::Rigidbody::DragUpdate()
 	Velocity.x *= dragConst;
 	Velocity.y *= dragConst;
 
-	std::cout << "drag const: " << deltaDrag << " "
-		<< PabloPhysics::PabloTime::DetlaTime << " "
-		<< PabloPhysics::PabloTime::PhysicsRate << "\n";
 }

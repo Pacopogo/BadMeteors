@@ -1,6 +1,6 @@
 #include "PabloTime.h"
 
-float PabloPhysics::PabloTime::DetlaTime;
+float PabloPhysics::PabloTime::DeltaTime;
 float PabloPhysics::PabloTime::PhysicsRate;
 
 /// <summary>
@@ -10,7 +10,7 @@ float PabloPhysics::PabloTime::PhysicsRate;
 /// <returns></returns>
 float PabloPhysics::PabloTime::DeltaRatio()
 {
-	float delta = PabloPhysics::PabloTime::DetlaTime;
+	float delta = PabloPhysics::PabloTime::DeltaTime;
 	float framerate = PabloPhysics::PabloTime::PhysicsRate;
 
 	float ratio = delta * framerate;

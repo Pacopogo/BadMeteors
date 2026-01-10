@@ -38,13 +38,13 @@ int main()
 
 	Player player;
 
-	std::vector<Enemy> enemy;
-	enemy.resize(5);
-	
 	PabloPhysics::PabloTime::PhysicsRate = 60;
 	window.setFramerateLimit(PabloPhysics::PabloTime::PhysicsRate);
 
-	for (size_t i = 0; i < 5; i++)
+	std::vector<Enemy> enemy;
+	enemy.resize(5);
+	
+	for (size_t i = 0; i < enemy.size(); i++)
 	{
 		enemy[i] = Enemy{};
 		enemy[i].StartInialize();
@@ -73,7 +73,6 @@ int main()
 				break;
 
 			case sf::Event::KeyReleased:
-				player.ReleasePlayerInput();
 				break;
 
 			default:
@@ -82,8 +81,7 @@ int main()
 		}
 
 		//Calculating the DeltaTime
-		PabloPhysics::PabloTime::DetlaTime = clock.restart().asSeconds();
-		//std::cout << PabloPhysics::PabloTime::DetlaTime, "\n\n";
+		PabloPhysics::PabloTime::DeltaTime = clock.restart().asSeconds();
 
 		if (score.GetScore() >= 100)
 		{
@@ -121,8 +119,6 @@ int main()
 				player.TakeDamage();
 
 		}
-		printf("\n");
-
 		window.display();
 	}
 

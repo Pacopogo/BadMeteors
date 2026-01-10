@@ -5,8 +5,6 @@
 #define FONT_LOCATION_EXE "..\\Fonts\\Gameplay.ttf"
 #define CONVERT_STRING(Str) std::to_string({Str})
 
-
-
 UIHandler::UIHandler()
 {
 	std::string finalPath;

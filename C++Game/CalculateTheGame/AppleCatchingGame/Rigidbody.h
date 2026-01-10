@@ -4,12 +4,12 @@
 #include "PabloTime.h"
 
 
-	enum Directions {
-		Up,
-		Down,
-		Right,
-		Left
-	};
+enum Directions {
+	Up,
+	Down,
+	Right,
+	Left
+};
 
 namespace PabloPhysics
 {
@@ -20,7 +20,6 @@ namespace PabloPhysics
 	public:
 		//Transform
 		Vector2 Position;
-		Vector2 Size;		//Size of the colider
 
 		//Settings
 		float Mass;
@@ -32,12 +31,13 @@ namespace PabloPhysics
 		//Dynamic values
 		Vector2 Velocity;
 
-
+		//Update Functions
 		void UpdatePhysics();
+		void DragUpdate();
 
+		//External functions (functions to be used in diffrent classes)
 		void AddForce(float force, Directions dir);
 		void ResetVelocity();
-		void DragUpdate();
 	};
 
 }

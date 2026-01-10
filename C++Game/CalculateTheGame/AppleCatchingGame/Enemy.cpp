@@ -9,8 +9,8 @@
 
 #define ENEMY_COLOR sf::Color{ 190,100,100}
 
-#define ENEMY_Y_TOP player.playerPosition.y - (player.playerSize.y * 0.75)
-#define ENEMY_Y_BOTTOM player.playerPosition.y + (player.playerSize.y * 0.75)
+#define ENEMY_Y_TOP player.rb.Position.y - (player.playerSize.y * 0.75)
+#define ENEMY_Y_BOTTOM player.rb.Position.y + (player.playerSize.y * 0.75)
 
 Enemy::Enemy() :
 	rb{},
@@ -19,6 +19,9 @@ Enemy::Enemy() :
 
 	xOrigin{ 0 },
 	xDirection{ false },
+
+	horizontalSpeed{ 2 },
+	fallForce{ 1 },
 
 	moveRange{ 50 }
 {
@@ -42,7 +45,7 @@ void Enemy::StartInialize()
 void Enemy::Inizialize()
 {
 	rb.Mass = 1;
-	
+
 	rb.Position.x = rand();
 
 	if (rb.Position.x < 50 || rb.Position.x > 550)
@@ -57,8 +60,8 @@ void Enemy::Inizialize()
 }
 
 void Enemy::Move()
-{	
-	rb.AddForce(0.1, Down);
+{
+	rb.AddForce(fallForce, Down);
 
 	if (rb.Position.x > xOrigin + moveRange)
 	{
@@ -69,19 +72,17 @@ void Enemy::Move()
 		xDirection = false;
 	}
 
-	if (xDirection) 
+	if (xDirection)
 	{
-		rb.AddForce(1, Left);
+		rb.AddForce(horizontalSpeed, Left);
 	}
 	else
 	{
-		rb.AddForce(1, Right);
+		rb.AddForce(horizontalSpeed, Right);
 	}
 
 	EnemyShape.setPosition(V_Convert(rb.Position));
 	rb.UpdatePhysics();
-
-	//printf(" {%f", rb.Velocity, "} ");
 }
 
 bool Enemy::ColliderCheck(Player player)

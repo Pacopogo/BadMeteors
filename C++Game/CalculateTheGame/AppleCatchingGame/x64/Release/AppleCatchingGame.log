@@ -1,19 +1,16 @@
 ﻿  Enemy.cpp
-C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(22,9): warning C4305: 'initializing': truncation from 'double' to 'float'
-C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(23,16): warning C4305: 'initializing': truncation from 'double' to 'float'
-C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(38,19): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-  GameHandler.cpp
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Enemy.cpp(49,22): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
   MeteorBadMain.cpp
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\optional(11): warning STL4038: The contents of <optional> are available only with C++17 or later.
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\MeteorBadMain.cpp(42,52): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+  PabloTime.cpp
   Player.cpp
-C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Player.cpp(24,8): warning C4305: 'initializing': truncation from 'double' to 'float'
-C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Player.cpp(25,16): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Player.cpp(25,12): warning C4305: '=': truncation from 'double' to 'float'
   Rigidbody.cpp
-  score.cpp
+C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\AppleCatchingGame\Rigidbody.cpp(56,18): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
   UIHandler.cpp
-  Vector2.cpp
   Generating code
-  Previous IPDB not found, fall back to full compilation.
-  All 188 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Compiler switch has changed, fall back to full compilation.
+  All 194 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
   Finished generating code
   AppleCatchingGame.vcxproj -> C:\_School\_School 2025-2026\Herkansing_Maths\BadMeteors\C++Game\CalculateTheGame\x64\Release\MeteorBad.exe
