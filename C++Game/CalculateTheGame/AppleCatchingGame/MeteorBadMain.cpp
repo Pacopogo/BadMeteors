@@ -10,10 +10,13 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
 
+
 #include "Player.h"
 #include "Enemy.h"
 #include "UIHandler.h"
 #include "Score.h"
+#include "PabloTime.h"
+
 
 #define BACKGROUND_COLOR sf::Color{100,100,190}
 
@@ -24,7 +27,10 @@ int main()
 	sf::RenderWindow window(sf::VideoMode({ 600, 700 }), "Meteor bad");
 	printf("render done\n");
 
+
 	sf::Event event;
+
+	sf::Clock clock;
 
 	UIHandler uiHandler;
 
@@ -46,6 +52,7 @@ int main()
 
 	while (window.isOpen())
 	{
+		
 		window.clear(BACKGROUND_COLOR);
 
 		while (window.pollEvent(event))
@@ -72,6 +79,10 @@ int main()
 				break;
 			}
 		}
+
+		//Calculating the DeltaTime
+		PabloPhysics::PabloTime::DetlaTime = clock.restart().asSeconds();
+		std::cout << PabloPhysics::PabloTime::DetlaTime, "\n\n";
 
 		if (score.GetScore() >= 100)
 		{

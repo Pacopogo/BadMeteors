@@ -3,26 +3,28 @@
 void PabloPhysics::Rigidbody::UpdatePhysics()
 {
 	Position += Velocity;
+
 }
 
 void PabloPhysics::Rigidbody::AddForce(float force, Directions dir)
 {
+	float delta = PabloPhysics::PabloTime::DetlaTime;
 	switch (dir)
 	{
 	case Up:
-		Velocity.y -= force / Mass;
+		Velocity.y -= force / Mass * delta;
 
 		break;
 	case Down:
-		Velocity.y += force / Mass;
+		Velocity.y += force / Mass * delta;
 
 		break;
 	case Right:
-		Velocity.x += force / Mass;
+		Velocity.x += force / Mass * delta;
 
 		break;
 	case Left:
-		Velocity.x -= force / Mass;
+		Velocity.x -= force / Mass * delta;
 
 		break;
 	default:

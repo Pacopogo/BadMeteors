@@ -41,7 +41,7 @@ void Enemy::StartInialize()
 void Enemy::Inizialize()
 {
 	rb.Mass = 1;
-
+	
 	rb.Position.x = rand();
 
 	if (rb.Position.x < 50 || rb.Position.x > 550)
@@ -57,7 +57,7 @@ void Enemy::Inizialize()
 
 void Enemy::Move()
 {	
-	rb.AddForce(0.01, Down);
+	rb.AddForce(0.1, Down);
 
 	if (rb.Position.x > xOrigin + moveRange)
 	{
@@ -70,25 +70,25 @@ void Enemy::Move()
 
 	if (xDirection) 
 	{
-		rb.AddForce(0.5, Left);
+		rb.AddForce(1, Left);
 	}
 	else
 	{
-		rb.AddForce(0.5, Right);
+		rb.AddForce(1, Right);
 	}
 
 	EnemyShape.setPosition(V_Convert(rb.Position));
 	rb.UpdatePhysics();
 
-	printf(" {%f", rb.Velocity, "} ");
+	//printf(" {%f", rb.Velocity, "} ");
 }
 
 bool Enemy::ColliderCheck(Player player)
 {
 	bool isColided = false;
 
-	float boundLeft = player.playerPosition.x - player.playerSize.x;
-	float boundRight = player.playerPosition.x + player.playerSize.x;
+	float boundLeft = player.rb.Position.x - player.playerSize.x;
+	float boundRight = player.rb.Position.x + player.playerSize.x;
 
 	if (rb.Position.x >= boundRight || rb.Position.x <= boundLeft)
 	{

@@ -31,6 +31,7 @@ Player::Player() :
 	playerShape.setFillColor(PLAYER_COLOR);
 
 	rb.Position = Vector2{ 300, 500 };
+	rb.Mass = 0.3;
 }
 
 void Player::DrawPlayer(sf::RenderWindow& render)
@@ -42,9 +43,11 @@ void Player::DrawPlayer(sf::RenderWindow& render)
 void Player::PlayerUpdate()
 {
 	playerPosition.x += direction * velocity;
-	playerShape.setPosition(V_Convert(playerPosition));
+	playerShape.setPosition(V_Convert(rb.Position));
 
+	rb.UpdatePhysics();
 	BorderCheck();
+
 	PhysicsUpdate();
 }
 
@@ -63,11 +66,11 @@ void Player::PhysicsUpdate()
 
 void Player::BorderCheck()
 {
-	if (playerPosition.x > 600 + (playerSize.x / 2))
-		playerPosition.x = 0 - (playerSize.x / 2);
+	if (rb.Position.x > 600 + (playerSize.x / 2))
+		rb.Position.x = 0 - (playerSize.x / 2);
 
-	if (playerPosition.x < 0 - (playerSize.x / 2))
-		playerPosition.x = 600 + (playerSize.x / 2);
+	if (rb.Position.x < 0 - (playerSize.x / 2))
+		rb.Position.x = 600 + (playerSize.x / 2);
 }
 
 void Player::TakeDamage()
@@ -83,16 +86,12 @@ int Player::GetHealth()
 void Player::CheckPlayerInput()
 {
 
-	if (velocity < 15)
-	{
-		velocity += acceliration;
-	}
 
 	if (sf::Keyboard::isKeyPressed(A_BUTTON)) {
-		direction = -1;
+		rb.AddForce(1, Left);
 	}
 	else if (sf::Keyboard::isKeyPressed(D_BUTTON)) {
-		direction = 1;
+		rb.AddForce(1, Right);
 	}
 	else
 	{

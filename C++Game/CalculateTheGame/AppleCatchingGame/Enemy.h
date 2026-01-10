@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include "Vector2.h"
+#include "PabloTime.h"
 #include "Player.h"
 #include "Score.h"
 #include "Rigidbody.h"
@@ -29,6 +30,7 @@ public:
 
 	PabloPhysics::Vector2 size;
 	PabloPhysics::Rigidbody rb;
+	//PabloPhysics::PabloTime time;
 
 	float velocity;
 
